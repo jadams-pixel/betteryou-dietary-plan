@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Papier — Coquette Digital Stationery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button id="mobile-menu-btn" class="icon-btn" aria-label="Open menu">☰</button>
+      <div class="brand-compact">
+        <span class="bow-badge">🎀</span>
+        <span class="font-serif brand-title">Maison Papier</span>
+      </div>
+      <button id="mobile-create-btn" class="btn-primary btn-sm">+ New</button>
+    </header>
+
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Permanent Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-bow">
+            <!-- Satin Ribbon Bow SVG -->
+            <svg viewBox="0 0 64 40" width="38" height="24" fill="none">
+              <path d="M32 20 C22 6, 6 8, 8 20 C10 30, 22 28, 32 20 Z" fill="#F4C6D3" stroke="#D99AAA" stroke-width="2"/>
+              <path d="M32 20 C42 6, 58 8, 56 20 C54 30, 42 28, 32 20 Z" fill="#F4C6D3" stroke="#D99AAA" stroke-width="2"/>
+              <path d="M29 22 L18 37 L24 35 L27 38 L31 23" fill="#F8DDE5" stroke="#D99AAA" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M35 22 L46 37 L40 35 L37 38 L33 23" fill="#F8DDE5" stroke="#D99AAA" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="28" y="15" width="8" height="10" rx="4" fill="#D99AAA"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif brand-name">Maison Papier</h1>
+            <p class="font-script brand-sub">digital stationery desk</p>
+          </div>
+        </div>
+
+        <button id="sidebar-create-btn" class="btn-primary w-full">
+          <span>+ Create New Notepad</span>
+        </button>
+
+        <nav class="nav-list" id="sidebar-nav">
+          <button class="nav-item active" data-view="home">
+            <span class="nav-icon">🎀</span><span>Home</span>
+          </button>
+          <button class="nav-item" data-view="notepads">
+            <span class="nav-icon">📔</span><span>My Notepads</span>
+            <span class="nav-count" id="count-all">0</span>
+          </button>
+          <button class="nav-item" data-view="favourites">
+            <span class="nav-icon">⭐</span><span>Favourites</span>
+            <span class="nav-count" id="count-fav">0</span>
+          </button>
+          <button class="nav-item" data-view="all-notes">
+            <span class="nav-icon">📝</span><span>All Notes</span>
+          </button>
+          <button class="nav-item" data-view="archived">
+            <span class="nav-icon">🌷</span><span>Archived</span>
+          </button>
+          <button class="nav-item" data-view="trash">
+            <span class="nav-icon">🗑️</span><span>Recently Deleted</span>
+            <span class="nav-count" id="count-trash">0</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="nav-icon">⚙️</span><span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Decorative Lace Divider & Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="lace-divider"></div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="sidebar-avatar">🌷</div>
+          <div class="profile-info">
+            <div class="profile-name" id="sidebar-username">Coquette Writer</div>
+            <div class="profile-bio" id="sidebar-userbio">Collecting soft thoughts ♡</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Desk Workspace -->
+    <main class="main-workspace" id="main-workspace">
+      <!-- Top Bar (Search & Date) -->
+      <div class="topbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="global-search" placeholder="Search notebooks, categories, notes, or tasks..." />
+          <button id="clear-search" class="clear-search hidden" title="Clear search">✕</button>
+        </div>
+        <div class="date-pill">
+          <span>✨</span>
+          <span id="current-date">Thursday, December 3</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Content Mount -->
+      <div id="view-container" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Notebook Modal -->
+  <div id="notebook-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="washi-tape"></div>
+      <div class="modal-header">
+        <h2 class="font-serif" id="nb-modal-title">Create New Notepad</h2>
+        <button class="icon-btn" id="close-nb-modal">✕</button>
+      </div>
+      <form id="notebook-form" class="modal-body">
+        <input type="hidden" id="nb-edit-id" />
+        <div class="form-group">
+          <label>Notebook Title</label>
+          <input type="text" id="nb-title-input" placeholder="e.g., ♡ My Everyday Life" required />
+        </div>
+
+        <div class="form-group">
+          <label>Cover Color</label>
+          <div class="swatch-row" id="nb-color-swatches"></div>
+          <div class="custom-color-row">
+            <label for="nb-custom-color" class="small-label">Or pick custom pastel:</label>
+            <input type="color" id="nb-custom-color" value="#F4C6D3" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Cover Texture</label>
+            <select id="nb-pattern-input">
+              <option value="solid">Velvet Solid</option>
+              <option value="dots">Pastel Polka Dots</option>
+              <option value="gingham">Cottage Gingham</option>
+              <option value="lace">Scalloped Lace Trim</option>
+              <option value="watercolor">Soft Watercolor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cover Illustration</label>
+            <select id="nb-icon-input">
+              <option value="🎀">🎀 Satin Ribbon Bow</option>
+              <option value="🌷">🌷 Vintage Pink Tulip</option>
+              <option value="🌙">🌙 Crescent & Sparkles</option>
+              <option value="🧸">🧸 Cottage Teddy Bear</option>
+              <option value="💌">💌 Sealed Love Letter</option>
+              <option value="🌿">🌿 Baby's Breath Sprig</option>
+              <option value="🦢">🦢 Ballet Swan</option>
+              <option value="🍓">🍓 Wild Strawberry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-nb-modal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Notebook ♡</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Category Modal -->
+  <div id="category-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="washi-tape washi-sage"></div>
+      <div class="modal-header">
+        <h2 class="font-serif" id="cat-modal-title">New Section / Category</h2>
+        <button class="icon-btn" id="close-cat-modal">✕</button>
+      </div>
+      <form id="category-form" class="modal-body">
+        <input type="hidden" id="cat-edit-id" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Section Name</label>
+            <input type="text" id="cat-title-input" placeholder="e.g., To Do, Skincare, Ideas" required />
+          </div>
+          <div class="form-group">
+            <label>Icon / Emoji</label>
+            <input type="text" id="cat-icon-input" value="🎀" maxlength="4" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Section Subtitle / Description (optional)</label>
+          <input type="text" id="cat-desc-input" placeholder="e.g., Daily gentle tasks" />
+        </div>
+
+        <div class="form-group">
+          <label>Content Type</label>
+          <select id="cat-type-input">
+            <option value="checklist">☑️ Interactive Checklist (with progress bar)</option>
+            <option value="note">📝 Regular Note (Lined / Dotted / Grid / Blank)</option>
+            <option value="shopping">🛍️ Shopping List (To Buy & Purchased)</option>
+            <option value="memo">🗒️ Quick Memos (Pastel Sticky Notes)</option>
+            <option value="tracker">🌸 Habit / Reading / Goal Tracker</option>
+            <option value="reminder">⏰ Reminders List</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Card Pastel Background</label>
+          <div class="swatch-row" id="cat-color-swatches"></div>
+          <div class="custom-color-row">
+            <label for="cat-custom-color" class="small-label">Custom tint:</label>
+            <input type="color" id="cat-custom-color" value="#F8DDE5" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-cat-modal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Section ♡</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">Saved to your stationery desk ♡</div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
